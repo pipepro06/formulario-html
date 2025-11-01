@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dynamic Form with JavaScript</title>
+  </head>
+  <body>
+    <form id="dynamicForm">
+      <!-- Dynamic elements will be added here -->
+      <label for="choice">Choose a Category:</label>
+      <select id="choice" name="choice">
+        <option value="">Select...</option>
+        <option value="books">Books</option>
+        <option value="movies">Movies</option>
+      </select>
+
+      <div id="additionalFields">
+        <!-- Additional fields will be populated here based on the choice -->
+      </div>
+      <button type="submit">Submit</button>
+    </form>
+    <script>
+      document.getElementById("choice").addEventListener("change", function () {
+        const value = this.value;
+        const additionalFields = document.getElementById("additionalFields");
+
+        additionalFields.innerHTML = ""; // Clear existing fields
+
+        if (value === "books") {
+          additionalFields.innerHTML =
+            '<label for="author">Author:</label><input type="text" id="author" name="author">';
+        } else if (value === "movies") {
+          additionalFields.innerHTML =
+            '<label for="director">Director:</label><input type="text" id="director" name="director">';
+        }
+      });
+    </script>
+  </body>
+</html>
